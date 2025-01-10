@@ -30,9 +30,6 @@ by [@alecthegeek](https://www.github.com/alecthegeek).
 
 1. Create a **styles** directory and **config** subdirectory (`mkdir -p .styles/config`).
 
-   WARNING: This assumes Vale 3.0 or above. See [here](https://vale.sh/docs/vale-cli/structure/#config)
-   for more information on the `config` directory
-
 Test this configuration with `vale ls-config` and if all is correct you should see some JSON output.
 
 ### Download Packages
