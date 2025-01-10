@@ -6,7 +6,7 @@ Alec Clews
 [Everything Open](https://2025.everythingopen.au/)
 Jan 2025
 
-This wiki provides the example content to demonstrate Vale.
+This wiki provides the axample content to demonstrate Vale.
 It also contains the workshop notes.
 
 
