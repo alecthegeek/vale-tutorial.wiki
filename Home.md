@@ -9,12 +9,13 @@ Jan 2025
 This wiki provides the axample content to demonstrate Vale.
 It also contains the workshop notes.
 
+<!-- #TODO Add notes about project repo and how to run the demo -->
 
 ## Introduction
 
 ### Why are we doing this?
 
-“Writers” need consistency and improved productivity 
+“Writers” need consistency and and improved productivity 
 Style Guide Automation (a.k.a Text Linting or Testing Docs) can help
 Both on the Desktop and in CI/CD pipeline
 
@@ -36,5 +37,10 @@ Vale is a command line tool that provides a number of features
 * Extensible via custom style guides and scripts
 * Command Line Use – add to your Git hook scripts and CI/CD pipeline
 * Also works in your editor via Language Server Protocol
-* Standalone – no LLM connection!
+* Standalone – no LLM connection required
 
+# What Vale is Not!
+
+Vale can lint your text against a style guide and provide spellchecking. However
+you will need other tools in your "Automate The Docs" toolkit. Example include:
+link checkers, text formatters and diagram generators.

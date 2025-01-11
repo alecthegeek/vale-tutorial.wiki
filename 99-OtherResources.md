@@ -8,3 +8,5 @@ There are many long form articles on Vale. Here are some starting points
 
 * [Using Vale to help engineers become better writers](https://engineering.contentsquare.com/2023/using-vale-to-help-engineers-become-better-writers/) Contentsquare
 
+* [#testthedocs](https://writethedocs.slack.com/archives/CBWQQ5E57) Slack Channel -- you will need to join the Write the Docs Slack network [here](https://www.writethedocs.org/slack/)
+
