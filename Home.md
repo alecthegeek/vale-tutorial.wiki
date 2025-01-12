@@ -41,6 +41,7 @@ Vale is a command line tool that provides a number of features
 
 # What Vale is Not!
 
-Vale can lint your text against a style guide and provide spellchecking. However
-you will need other tools in your "Automate The Docs" toolkit. Example include:
-link checkers, text formatters and diagram generators.
+Vale can lint your text against a style guide, and provide spellchecking.
+However other tools are needed in the "Docs As Docs" toolkit.
+For example: Lychee, Prettier and Plantuml
+
