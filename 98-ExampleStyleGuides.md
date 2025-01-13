@@ -7,7 +7,5 @@ for you to use and adapt. For example:
 
 * [GitLab](https://gitlab.com/gitlab-org/gitlab/-/tree/master/doc/.vale)
 
-* [Splunk](https://github.com/splunk/vale-splunk-style-guide)
-
 * [Test The Docs](https://github.com/testthedocs/vale-styles) Collection
 
