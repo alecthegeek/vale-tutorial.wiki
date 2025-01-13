@@ -1,7 +1,7 @@
 # Structure of a Style Guide
 
 A style guide is stored inside the project directory,
-under the [`StylesPath`](https://vale.sh/docs/topics/config/#stylespath)
+under the [`StylesPath`](https://vale.sh/docs/keys/stylespath)
 location.
 
 Each Style Guide consists of a single directory with set of

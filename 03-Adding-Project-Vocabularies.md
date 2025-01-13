@@ -77,5 +77,5 @@ Using vocabularies has a couple of advantages over other spell checking tools in
   * Vale already has a selection of [pre-packaged](https://github.com/errata-ai/packages) rulesets available for download (a package).
     (We already installed the `write-good` and  `Readability`)
 
-  * Other organisations have also [published](98-ExampleStyleGuides) their Vale style guides.
+  * Other organisations have also [published](98-Example-Style-Guides) their Vale style guides.
 
