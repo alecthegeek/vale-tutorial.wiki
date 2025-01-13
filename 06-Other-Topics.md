@@ -17,3 +17,7 @@ workshop because of lack of time. For example:
   In Neovim this can be installed via Mason
   or via the [Marketplace](https://marketplace.visualstudio.com/items?itemName=ChrisChinchilla.vale-vscode) in VS-Code
 
+
+**Note**: This is not a complete list of Vale related topics, consult the documentation or perform a web search for
+more resources.
+
