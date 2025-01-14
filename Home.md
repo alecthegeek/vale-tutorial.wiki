@@ -2,12 +2,16 @@
 
 ## Welcome to the vale-tutorial wiki!
 
-Alec Clews
-[Everything Open](https://2025.everythingopen.au/)
-Jan 2025
+This content was originally developed by 
+[Alec Clews](https://github/alecthegeek) for the 
+[Everything Open](https://2025.everythingopen.au/) conference
+Jan 2025. Some material has been adapted from Alec's original blog posts.
 
 This wiki provides the axample content to demonstrate Vale.
 It also contains the workshop notes.
+
+Note: Many mistakes and bad writing has examples have been left in
+as examples for Vale to report.
 
 <!-- #TODO Add notes about project repo and how to run the demo -->
 
