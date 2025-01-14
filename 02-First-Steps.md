@@ -45,7 +45,7 @@ vale sync
 
 (an active Internet connection is needed).
 
-This will populate the `.styles` directory.
+This will create and populate the `.styles` directory.
 
 Note: As Vale already comes with the
 [`Vale`](https://vale.sh/docs/topics/styles/#built-in-style)
