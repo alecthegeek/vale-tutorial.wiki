@@ -47,5 +47,7 @@ Vale is a command line tool that provides a number of features
 
 Vale can lint your text against a style guide, and provide spellchecking.
 However other tools are needed in the "Docs As Docs" toolkit.
-For example: Lychee, Prettier and Plantuml
+For example: [Lychee](https://lychee.cli.rs/),
+[Prettier](https://prettier.io/docs/en/) and
+[Plantuml](https://plantuml.com/).
 
