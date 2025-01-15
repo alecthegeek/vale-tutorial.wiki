@@ -21,7 +21,7 @@ Fortunately it's easy to add dictionaries that meet your specific requirements.
 This section shows how to install additional dictionaries, and create a corresponding
 style guide rule to use the preferred dictionaries.
 
-![Image of Nicholas Cage Screaming \"Yes Of Course Spelling Counts\". The text is spelled incorrectly](https://media.makeameme.org/created/yes-ofcourse-spelling.jpg
+![Image of Nicholas Cage Screaming \"Yes Of Course Spelling Counts\". The text is spelled incorrectly](https://media.makeameme.org/created/yes-ofcourse-spelling.jpg)
 
 Image Credit: [Make a Meme](https://makeameme.org/meme/yes-ofcourse-spelling)
 
