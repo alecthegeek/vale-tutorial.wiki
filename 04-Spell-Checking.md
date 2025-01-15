@@ -4,7 +4,7 @@ __Note__: This content was adapted from the blog post
 [Spellcheck with Vale](https://alecthegeek.gitlab.io/blog/2024/05/add-vale-to-your-project/)
 by [@alecthegeek](https://www.github.com/alecthegeek).
 
-In the previous [section]() we used a vocabulary list to provide a certain level of custom spell checking
+In the previous [section](03-Adding-Project-Vocabularies) we used a vocabulary list to provide a certain level of custom spell checking
 for our project.
 However, this does not scale and we need to exploit Vale's support for
 Hunspell spelling dictionaries.
