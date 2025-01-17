@@ -4,6 +4,41 @@ __Note__: This content was adapted from the blog post
 [Add Vale to Your Project](https://alecthegeek.gitlab.io/blog/2024/05/add-vale-to-your-project/)
 by [@alecthegeek](https://www.github.com/alecthegeek).
 
+# Vale and It's Important Files
+
+```mermaid
+sequenceDiagram
+    participant FileToCheck
+    actor User
+    participant Vale Binary
+    participant Vale Config as Vale Config (.vale.ini)
+    participant Vale Stylestylesheet as StyleGuides
+
+    User->>Vale Binary: Execute Vale with FileToCheck
+    activate Vale Binary
+        activate Vale Config
+            Vale Config-->>Vale Binary: Load Configuration
+            activate Vale Stylestylesheet
+                Vale Stylestylesheet-->>Vale Binary: Load style guides
+            deactivate Vale Stylestylesheet
+        deactivate Vale Config
+        FileToCheck-->>Vale Binary: Read file content
+        Vale Binary-->>Vale Binary: Analyze file content
+        Vale Binary-->>Vale Binary: Apply rules and options
+        Vale Binary-->>Vale Binary: Apply stylesheets
+        Vale Binary-->>Vale Binary: Execute style checks
+        Vale Binary-->>Vale Binary: Check for violations
+        alt Violations found
+            Vale Binary-->>Vale Binary: Apply output rules and options
+            Vale Binary-->>Vale Binary: Format Output
+            Vale Binary-->>User: Display violation messages
+        else No violations found
+            Vale Binary-->>User: Report success
+        end
+    deactivate Vale Binary
+```
+
+
 ## Basic project setup
 
 1. Create a Vale [configuration file](https://vale.sh/docs/topics/config/#config-file),

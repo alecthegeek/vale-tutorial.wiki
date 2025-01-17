@@ -2,7 +2,8 @@
 
 * Package Managers (be careful of versions)
 
-* Container images provided by project
+* Container [images](https://github.com/alecthegeek/vale-tutorial)
+  provided by project
 
 * Single Go binary
 

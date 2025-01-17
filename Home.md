@@ -15,6 +15,9 @@ as examples for Vale to report.
 
 <!-- #TODO Add notes about project repo and how to run the demo -->
 
+You can find the project repo on [GitLab](https://github.com/alecthegeek/vale-tutorial).
+
+
 ## Introduction
 
 ### Why are we doing this?
@@ -47,7 +50,5 @@ Vale is a command line tool that provides a number of features
 
 Vale can lint your text against a style guide, and provide spellchecking.
 However other tools are needed in the "Docs As Docs" toolkit.
-For example: [Lychee](https://lychee.cli.rs/),
-[Prettier](https://prettier.io/docs/en/) and
-[Plantuml](https://plantuml.com/).
+For example: Lychee, Prettier and Plantuml.
 
