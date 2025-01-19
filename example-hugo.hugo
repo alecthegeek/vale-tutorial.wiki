@@ -1,0 +1,21 @@
+---
+title: 'Hugo parsing with Vale'
+draft: false
+summary: 'Parse a Hugo Markdown file'
+---
+
+spurling errrr
+
+{{<
+    image src="https://vale.sh/images/vale/mac.png"
+    alt="Screenshot of Vale output in the macOS terminal"
+    caption="Image Credit: The [Vale project](https://vale.sh)"
+>}}
+A Pic
+{{<
+    image src="https://media.makeameme.org/created/yes-ofcourse-spelling.jpg"
+    alt="Image of Nicholas Cage Screaming \"Yes Of Course Spelling Counts\". The text is badly formatted"
+    caption="Image Credit: [Make a Meme](https://makeameme.org/meme/yes-ofcourse-spelling)"
+>}}
+
+Another Pic

@@ -4,7 +4,7 @@
 
 This content was originally developed by 
 [Alec Clews](https://github/alecthegeek) for the 
-[Everything Open](https://2025.everythingopen.au/) conference
+[EO](https://2025.everythingopen.au/) conference
 Jan 2025. Some material has been adapted from Alec's original blog posts.
 
 This wiki provides the axample content to demonstrate Vale.

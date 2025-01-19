@@ -14,13 +14,12 @@ For example if we configure `.vale.ini` with
 StylesPath = .styles
 
 ; Third party style guides for download
-Packages = Readability, write-good
+Packages = Google
 
-MinAlertLevel = suggestion
 ; Settings for all Files
 [*]
 ; Which style guides apply
-BasedOnStyles = Readability, write-good, Vale
+BasedOnStyles = Google, Vale
 
 ```
 
@@ -29,26 +28,23 @@ are installed into a our project tree
 
 ```text
 .styles
-├── Readability
-│   ├── AutomatedReadability.yml
-│   ├── ColemanLiau.yml
-│   ├── FleschKincaid.yml
-│   ├── FleschReadingEase.yml
-│   ├── GunningFog.yml
-│   ├── LIX.yml
-│   ├── SMOG.yml
-│   └── meta.json
-└── write-good
-    ├── Cliches.yml
-    ├── E-Prime.yml
-    ├── Illusions.yml
-    ├── Passive.yml
-    ├── README.md
-    ├── So.yml
-    ├── ThereIs.yml
-    ├── TooWordy.yml
-    ├── Weasel.yml
-    └── meta.json
+└── Google
+    ├── AMPM.yml
+    ├── Acronyms.yml
+    ├── Colons.yml
+    ├── Contractions.yml
+    ├── DateFormat.yml
+    ├── Ellipses.yml
+    ├── EmDash.yml
+    ├── Exclamation.yml
+    ├── FirstPerson.yml
+    ├── Gender.yml
+    ├── GenderBias.yml
+
+    ...
+    ├── WordList.yml
+    ├── meta.json
+    └── vocab.txt
 ```
 
 It's possible for style guide to include other type of files
@@ -56,65 +52,94 @@ It's possible for style guide to include other type of files
 for an example) but we won't discuss those
 here.
 
-So each of YAML file is a single rule, which we can examine
-in more detail.
+Each YAML file is a single rule, which we can examine in more detail.
 
-Let's look at the Write Good E-Prime style rule, which is
-explained in this Wikipedia [article](https://en.wikipedia.org/wiki/E-Prime)
+Let's look at the Google Acronyms rule, which is
+explained [here](https://developers.google.com/style/abbreviations).
 
 ```yaml
-extends: existence
-message: "Try to avoid using '%s'."
-ignorecase: true
+extends: conditional
+message: "Spell out '%s', if it's unfamiliar to the audience."
+link: 'https://developers.google.com/style/abbreviations'
 level: suggestion
-tokens:
-  - am
-  - are
-  - aren't be
-  - been
-  - being
-  - he's
-  - here's
-  - here's
-  - how's
-  - i'm
-  - is
-  - isn't
-  - it's
-  - she's
-  - that's
-  - there's
-  - they're
-  - was
-  - wasn't
-  - we're
-  - were
-  - weren't
-  - what's
-  - where's
-  - who's
-  - you're
+ignorecase: false
+# Ensures that the existence of 'first' implies the existence of 'second'.
+first: '\b([A-Z]{3,5})\b'
+second: '(?:\b[A-Z][a-z]+ )+\(([A-Z]{3,5})\)'
+# ... with the exception of these:
+exceptions:
+  - API
+  - ASP
+  - CLI
+  - CPU
+  - CSS
+  - CSV
+  - DEBUG
+  - DOM
+  - DPI
+  - FAQ
+  - GCC
+  - GDB
+  - GET
+  - GPU
+  - GTK
+  - GUI
+  - HTML
+  - HTTP
+  - HTTPS
+  - IDE
+  - JAR
+  - JSON
+  - JSX
+  - LESS
+  - LLDB
+  - NET
+  - NOTE
+  - NVDA
+  - OSS
+  - PATH
+  - PDF
+  - PHP
+  - POST
+  - RAM
+  - REPL
+  - RSA
+  - SCM
+  - SCSS
+  - SDK
+  - SQL
+  - SSH
+  - SSL
+  - SVG
+  - TBD
+  - TCP
+  - TODO
+  - URI
+  - URL
+  - USB
+  - UTF
+  - XML
+  - XSS
+  - YAML
+  - ZIP
 ```
 
 All rules follow a similar structure.
 
 1. An `extends` mandatory parameter which defines the specific type of rule.
-   In Vale terminology the "rule type" is referred to a
+   In Vale terminology the "rule type" is referred to as a
    [check](https://vale.sh/docs/styles#checks)
    (previously called an extension point, this term is still in transition).
 
    The checks are documented on the Vale [website](https://vale.sh/docs/styles#checks)
    but we will dig into some examples here
 
-   The example above extends the `existance` check.
+   The example above extends the [`conditional`](https://vale.sh/docs/checks/conditional) check.
 
-   > The most general extension point is existence. As its name implies, it looks for the “existence” of particular tokens.
-   >
-   > -- The Vale [Docs](https://vale.sh/docs/checks/existence).
 
 1. All checks also have an optional set of common parameters.
    * `message`: Message displayed when rule fails
-   * `level`:   The alert level, defines when the rule is ignored (default is warning)
+   * `level`:   The alert leve. An alert level of error will have Vale return return a non zero exit status
    * `scope`:  The parts of the document to which the rule applies (default is "everything that is not markup")
    * `link`:  Link to relevant section of the style guide documentation
    * `limit`: Number of times this rule will trigger an alert in the current file
@@ -133,43 +158,37 @@ Set up a `.vale.ini` with the following contents:
 ```ini
 StylesPath = .styles
 
-Packages = write-good
+Packages = Google
 
 [*]
 
-BasedOnStyles = write-good
+BasedOnStyles = Google
 ```
 
 ```
 vale sync
-vale example_markdown.md
+vale wiki/Home.md
 ```
 
 We get number of messages, none of which relate the E-Prime rule, which we really interested in.
 
-So let's switch off the rules and only use the E-Prime rule. Also remember that:
-
-1. By default Vale only flags messages tha have the warning level or greater
-1. The E-Prime rule is configured to trigger on the suggestion level.
-
-There are few options:
-
-1. Configure the specific rule to trigger at a different level and turn of all the other rules.
+So let's switch off the rules and only use the E-Prime rule.
 
 ```ini
 StylesPath = .styles
 
-Packages = write-good
+Packages = Google
 
 [*]
 
 write-good.E-Prime = warning
 ```
 
-Now when Vale is run we only get alerts relating to E-Prime and they have been elevated to
-warnings.
+Now when Vale is run we only get alerts relating to E-Prime.
 
 This approach gives a fine level of control over which rules are run and how. For example
 see the Canonical docs [config](https://github.com/canonical/praecepta/blob/main/vale.ini)
 file on how you could chose to use this.
+
+
 
