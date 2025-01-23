@@ -1,6 +1,6 @@
 # Structure of a Style Guide
 
-A style guide is stored inside the project directory,
+A style guide is normally stored inside the project directory,
 under the [`StylesPath`](https://vale.sh/docs/keys/stylespath)
 location.
 
@@ -47,8 +47,10 @@ are installed into a our project tree
     └── vocab.txt
 ```
 
+(Some lines have been deleted for brevity)
+
 It's possible for style guide to include other type of files
-(see the [Hugo Style](https://github.com/errata-ai/Hugo/tree/main/Hugo)
+(see the [Hugo package](https://github.com/errata-ai/Hugo/tree/main/Hugo)
 for an example) but we won't discuss those
 here.
 
@@ -76,46 +78,8 @@ exceptions:
   - CSV
   - DEBUG
   - DOM
-  - DPI
-  - FAQ
-  - GCC
-  - GDB
-  - GET
-  - GPU
-  - GTK
-  - GUI
-  - HTML
-  - HTTP
-  - HTTPS
-  - IDE
-  - JAR
-  - JSON
-  - JSX
-  - LESS
-  - LLDB
-  - NET
-  - NOTE
-  - NVDA
-  - OSS
-  - PATH
-  - PDF
-  - PHP
-  - POST
-  - RAM
-  - REPL
-  - RSA
-  - SCM
-  - SCSS
-  - SDK
-  - SQL
-  - SSH
-  - SSL
-  - SVG
-  - TBD
-  - TCP
-  - TODO
-  - URI
-  - URL
+
+...
   - USB
   - UTF
   - XML
@@ -124,6 +88,8 @@ exceptions:
   - ZIP
 ```
 
+(Some lines have been deleted for brevity)
+
 All rules follow a similar structure.
 
 1. An `extends` mandatory parameter which defines the specific type of rule.
@@ -131,13 +97,14 @@ All rules follow a similar structure.
    [check](https://vale.sh/docs/styles#checks)
    (previously called an extension point, this term is still in transition).
 
-   The checks are documented on the Vale [website](https://vale.sh/docs/styles#checks)
-   but we will dig into some examples here
+   The checks are documented on the Vale [website](https://vale.sh/docs/styles#checks).
+ 
 
    The example above extends the [`conditional`](https://vale.sh/docs/checks/conditional) check.
 
 
-1. All checks also have an optional set of common parameters.
+1. All checks also have an optional set of common parameters:
+
    * `message`: Message displayed when rule fails
    * `level`:   The alert leve. An alert level of error will have Vale return return a non zero exit status
    * `scope`:  The parts of the document to which the rule applies (default is "everything that is not markup")
@@ -160,7 +127,7 @@ StylesPath = .styles
 
 Packages = Google
 
-[*]
+[*.md]
 
 BasedOnStyles = Google
 ```
@@ -190,5 +157,45 @@ This approach gives a fine level of control over which rules are run and how. Fo
 see the Canonical docs [config](https://github.com/canonical/praecepta/blob/main/vale.ini)
 file on how you could chose to use this.
 
+You can also add comments to your markup to switch specific rules on and off
+as the file is processed.
+
+
+For example:
+
+```markdown
+
+* Facebook Privacy Center:  https://www.facebook.com/privacy/center/
+
+<!--
+vale ProjectStyle.Spelling_AU = NO
+vale ProjectStyle.Spelling_US = YES
+-->
+
+* Facebook Privacy Center:  https://www.facebook.com/privacy/center/
+
+<!--
+vale ProjectStyle.Spelling_AU = YES
+vale ProjectStyle.Spelling_US = NO
+-->
+
+* Facebook Privacy Center:  https://www.facebook.com/privacy/center/
+
+```
+
+Note: This example is based on the examples executed in the demo [script](../blob/main/demo.sh)
+
+## Creating your Own Style Guide Rules
+
+Creating a complete Vale style scratch can be a frustrating process,
+especially when you are trying to learn the details (some of which
+are a little arcane).
+
+To this end you should make extensive use of third party style guides
+adapting them where necessary.
+A [list](98-Example-Style-Guides) is provided to help you find
+useful style guides, and most are freely licensed.
+However some are more complete than others and you should carefully
+vet the contents for suitability.
 
 

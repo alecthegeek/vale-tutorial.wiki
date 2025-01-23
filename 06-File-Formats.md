@@ -21,8 +21,8 @@ Each format is associated with some default file extensions. So for example
 if your file name ends with `.md`, `.mdown`, `.markdown`, or `.markdn` then
 it will be treated as Markdown.
 
-Consult the fine [manual](https://vale.sh/docs/formats/markdown) for other formats
-and their default extensions
+Consult the fine [manual](https://vale.sh/docs/formats/markdown)
+for other formats and their default extensions
 
 # Other File Extensions
 
@@ -56,4 +56,5 @@ Vale.Spelling = NO
 * Are parsed as Markdown files
 
 * Use the format specific settings for Markdown given in `[*.markdn]` section.
+
 
